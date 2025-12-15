@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mar e Sol Flats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0f3d4c;
+  color:#fff;
+}
+.wrapper{
+  max-width:1200px;
+  margin:30px auto;
+  background:#0a2a3a;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 32px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo img{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.15);
+}
+nav{
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+.btn-top{
+  background:#19c2d8;
+  color:#002b36;
+  padding:10px 22px;
+  border-radius:24px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  min-height:520px;
+}
+.hero-left{
+  padding:60px 50px;
+  background:linear-gradient(
+    to right,
+    rgba(10,42,58,.95),
+    rgba(10,42,58,.85),
+    rgba(10,42,58,.6)
+  );
+}
+.hero-left h1{
+  font-size:42px;
+  margin-bottom:14px;
+}
+.hero-left p{
+  max-width:420px;
+  color:#d1ecf1;
+  margin-bottom:24px;
+}
+.hero-right{
+  background:url("WhatsApp Image 2025-12-08 at 11.40.24.jpeg") center/cover no-repeat;
+}
+
+/* FORM */
+.search-box{
+  background:#fff;
+  border-radius:40px;
+  padding:14px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr auto;
+  gap:10px;
+  box-shadow:0 12px 28px rgba(0,0,0,.4);
+  max-width:680px;
+}
+.search-field{
+  display:flex;
+  flex-direction:column;
+  padding:4px 12px;
+  color:#333;
+}
+.search-field label{
+  font-size:12px;
+  font-weight:600;
+}
+.search-field input,
+.search-field select{
+  border:none;
+  outline:none;
+  font-size:15px;
+}
+.search-btn{
+  background:#19c2d8;
+  color:#002b36;
+  border:none;
+  border-radius:26px;
+  padding:14px 22px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{padding:40px}
+h2{margin-bottom:16px}
+
+/* APARTAMENTO */
+.apto-box{
+  background:#083344;
+  padding:22px;
+  border-radius:14px;
+}
+
+/* SLIDER */
+.slider{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:10px;
+}
+.slider::-webkit-scrollbar{height:8px}
+.slider::-webkit-scrollbar-thumb{
+  background:#19c2d8;
+  border-radius:10px;
+}
+.slider img{
+  flex:0 0 300px;
+  height:220px;
+  object-fit:cover;
+  border-radius:12px;
+  scroll-snap-align:start;
+}
+
+/* VIDEO */
+.video-box{
+  max-width:420px;
+  margin:0 auto;
+  background:#083344;
+  padding:16px;
+  border-radius:16px;
+  text-align:center;
+}
+.video-box img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+.video-box a{
+  display:block;
+  background:#19c2d8;
+  color:#002b36;
+  padding:14px;
+  border-radius:30px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* ATRAÇÕES */
+.attractions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:#083344;
+  padding:16px;
+  border-radius:14px;
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+  margin:10px 0;
+}
+.card a{
+  display:block;
+  background:#19c2d8;
+  color:#002b36;
+  text-align:center;
+  padding:12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* INSTAGRAM */
+.insta{text-align:center}
+.insta a{
+  display:inline-block;
+  background:#E1306C;
+  color:#fff;
+  padding:14px 30px;
+  border-radius:30px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:24px;
+  background:#061e2a;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:260px}
+  .search-box{grid-template-columns:1fr;border-radius:20px}
+  .attractions{grid-template-columns:1fr}
+  .slider img{flex:0 0 260px;height:180px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+  <div class="logo">
+    <!-- LOGO NO TOPO (mantida) -->
+    <img src="WhatsApp Image 2025-12-08 at 11.38.51.jpeg" alt="Logo Mar e Sol Flats">
+    <strong>Mar e Sol Flats</strong>
+  </div>
+
+  <nav>
+    <a href="#home">Início</a>
+    <a href="#apto">Apartamento</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#local">Localização</a>
+    <a class="btn-top" href="https://www.instagram.com/maresoltabatinga" target="_blank">Instagram</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-left">
+    <h1>Curta suas férias dos sonhos</h1>
+    <p>Apartamento luxo com vista para o mar, conforto e localização privilegiada.</p>
+
+    <form class="search-box">
+      <div class="search-field">
+        <label>Hóspedes</label>
+        <select>
+          <option>2 pessoas</option>
+          <option>3 pessoas</option>
+          <option>4 pessoas</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Entrada</label>
+        <input type="date">
+      </div>
+      <div class="search-field">
+        <label>Saída</label>
+        <input type="date">
+      </div>
+      <button class="search-btn" type="button">Buscar</button>
+    </form>
+  </div>
+  <div class="hero-right"></div>
+</div>
+
+<section id="apto">
+  <h2>Apartamento Luxo – 2 Quartos</h2>
+  <div class="apto-box">
+    Ar-condicionado • Cama Queen • TV • Frigobar • Wi-Fi •
+    Varanda com vista para o mar • Cozinha completa • Banho quente
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Galeria do Apartamento</h2>
+
+  <!-- ✅ Galeria sem logo -->
+  <div class="slider">
+    <!-- Cozinha -->
+    <img src="WhatsApp Image 2025-12-08 at 11.39.32.jpeg" alt="Cozinha completa">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.32 (4).jpeg" alt="Cozinha completa">
+
+    <!-- Área de Jantar -->
+    <img src="WhatsApp Image 2025-12-08 at 11.39.33.jpeg" alt="Área de jantar">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.33 (1).jpeg" alt="Área de jantar">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.33 (2).jpeg" alt="Área de jantar">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.33 (3).jpeg" alt="Área de jantar">
+
+    <!-- Quarto 1 -->
+    <img src="WhatsApp Image 2025-12-08 at 11.40.24.jpeg" alt="Quarto 1">
+
+    <!-- Quarto 2 -->
+    <img src="WhatsApp Image 2025-12-08 at 11.39.32 (1).jpeg" alt="Quarto 2">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.32 (2).jpeg" alt="Quarto 2">
+    <img src="WhatsApp Image 2025-12-08 at 11.39.32 (3).jpeg" alt="Quarto 2">
+
+    <!-- Área externa -->
+    <img src="WhatsApp Image 2025-12-08 at 11.38.51.jpeg" alt="Área externa">
+  </div>
+</section>
+
+<section>
+  <h2>Veja o Flat em Vídeo</h2>
+  <div class="video-box">
+    <a href="https://vt.tiktok.com/ZSfEGjrQj/" target="_blank">
+      <img src="preview-video.jpg" alt="Vídeo do Flat">
+    </a>
+    <a href="https://vt.tiktok.com/ZSfEGjrQj/" target="_blank">
+      ▶ Assistir no TikTok
+    </a>
+  </div>
+</section>
+
+<section id="local">
+  <h2>Atrações Próximas</h2>
+  <div class="attractions">
+
+    <div class="card">
+      <h4>Casa da Tapioca</h4>
+      <img src="casa-tapioca.png" alt="Casa da Tapioca">
+      <a href="https://www.google.com/maps/search/?api=1&query=Casa+da+Tapioca+Avenida+José+de+Alceu+1400+Nísia+Floresta+RN" target="_blank">Ver localização</a>
+    </div>
+
+    <div class="card">
+      <h4>Pedra Oca</h4>
+      <img src="pedra-oca.png" alt="Pedra Oca">
+      <a href="https://www.google.com/maps/search/?api=1&query=Pedra+Oca+Av+Beira+Mar+202+Nísia+Floresta+RN" target="_blank">Ver localização</a>
+    </div>
+
+    <div class="card">
+      <h4>Mirante dos Golfinhos</h4>
+      <img src="mirante-golfinhos.png" alt="Mirante dos Golfinhos">
+      <a href="https://www.google.com/maps/search/?api=1&query=Mirante+dos+Golfinhos+Praia+de+Tabatinga+Nísia+Floresta+RN" target="_blank">Ver localização</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="insta">
+  <h2>Siga no Instagram</h2>
+  <a href="https://www.instagram.com/maresoltabatinga" target="_blank">
+    @maresoltabatinga
+  </a>
+</section>
+
+<footer>© 2025 Mar e Sol Flats</footer>
+
+</div>
+</body>
+</html>
